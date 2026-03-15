@@ -27,7 +27,13 @@ Route::post('/thanks', [ContactController::class, 'store']);
 
 Route::get('/register', [AuthController::class, 'registerView']);
 
-Route::get('/login', [AuthController::class, 'loginView']);
+Route::post('/register', [AuthController::class, 'register']);
+
+Route::get('/login', [AuthController::class, 'loginView'])->name('login');
+
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/logout', [AuthController::class, 'logout']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/admin', [ContactController::class, 'admin']);
@@ -35,6 +41,8 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/admin/search', [ContactController::class, 'search']);
 
+Route::get('/admin/reset', [ContactController::class, 'reset']);
+
 Route::post('/admin/delete', [ContactController::class, 'delete']);
 
-Route::get('/admin/csv-download', [CsvDownloadController::class, 'downloadCsv']);
+Route::get('/export', [CsvDownloadController::class, 'downloadCsv']);

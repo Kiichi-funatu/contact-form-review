@@ -14,7 +14,8 @@ class ContactController extends Controller
 {
     public function index()
     {
-        return view('index');
+        $categories = Category::all();
+        return view('index', compact('categories'));
     }
 
     public function confirm(ContactRequest $request)
@@ -144,6 +145,11 @@ class ContactController extends Controller
         }
 
         return view('admin', ['contacts' => $contacts]);
+    }
+
+    public function reset()
+    {
+        return redirect('/admin');
     }
 
     public function delete(Request $request)

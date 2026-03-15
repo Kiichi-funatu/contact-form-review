@@ -104,12 +104,11 @@
                     <td class="table-cell">
                         <div id="category">
                             <select class="input-area category-select" name="category_id" value="{{old('category_id')}}">
-                                <option selected disabled>選択してください</option>
-                                <option value="商品のお届けについて">1.商品のお届けについて</option>
-                                <option value="商品の交換について">2.商品の交換について</option>
-                                <option value="商品トラブル">3.商品トラブル</option>
-                                <option value="ショップへのお問い合わせ">4.ショップへのお問い合わせ</option>
-                                <option value="その他">5.その他</option>
+                               @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ old('category_id')==$category->id ? 'selected' : '' }} >
+                                        {{ $category->content }}
+                                    </option>
+                               @endforeach     
                             </select>
                         </div>
                         <div class="error-message">
