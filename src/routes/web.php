@@ -25,15 +25,7 @@ Route::post('/confirm', [ContactController::class, 'confirm']);
 
 Route::post('/thanks', [ContactController::class, 'store']);
 
-Route::get('/register', [AuthController::class, 'registerView']);
 
-Route::post('/register', [AuthController::class, 'register']);
-
-Route::get('/login', [AuthController::class, 'loginView'])->name('login');
-
-Route::post('/login', [AuthController::class, 'login']);
-
-Route::post('/logout', [AuthController::class, 'logout']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/admin', [ContactController::class, 'admin']);
